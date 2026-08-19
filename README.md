@@ -1,75 +1,65 @@
 # EduFlow LMS Showcase
 
-> ASP.NET Core LMS portfolio snapshot - clean architecture, Identity auth, EF Core, SQLite, SignalR notifications, dashboards, and xUnit tests.
+> An ASP.NET Core learning platform case study covering layered application design, identity flows, persistence, notifications, dashboards, and service verification.
 
-![status](https://img.shields.io/badge/status-portfolio_snapshot-5cf2c1?labelColor=0a0e14)
-![source](https://img.shields.io/badge/source-private-red?labelColor=0a0e14)
-![stack](https://img.shields.io/badge/stack-ASP.NET_Core-5cf2c1?labelColor=0a0e14)
-![database](https://img.shields.io/badge/database-SQLite_|_EF_Core-5cf2c1?labelColor=0a0e14)
+![Portfolio snapshot](https://img.shields.io/badge/status-portfolio_snapshot-5cf2c1?labelColor=0a0e14)
+![Private implementation](https://img.shields.io/badge/source-private-5cf2c1?labelColor=0a0e14)
+![Application](https://img.shields.io/badge/application-ASP.NET_Core-5cf2c1?labelColor=0a0e14)
+![Persistence](https://img.shields.io/badge/persistence-SQLite_|_EF_Core-5cf2c1?labelColor=0a0e14)
 
-This repository is a public showcase for my academic LMS project. The full application source code is intentionally not published here. The repo contains documentation, architecture notes, diagrams, and small illustrative snippets so the project can be reviewed without exposing the complete implementation.
+## Case file
 
-## What this is
+EduFlow is an e-learning platform designed as a layered ASP.NET Core MVC application. It covers public course discovery, lesson previews, role-based administration, trainer and learner workflows, enrollment and progression, payment state, recommendations, notifications, and analytics.
 
-EduFlow is an e-learning platform built with ASP.NET Core MVC and a layered architecture:
+This public repository is a reviewable architecture snapshot. The complete application source remains private; the README exposes the system boundaries, design decisions, selected evidence, and learning outcomes instead of presenting an incomplete source release.
 
-- Public catalog and lesson preview pages.
-- Authentication and role-based dashboards for admin, trainer, and learner flows.
-- Course, lesson, theme, payment, enrollment, and progression management.
-- Recommendation logic, video progress tracking, notifications, and analytics.
-- EF Core persistence with seeded demo data and xUnit coverage for core services.
+## What I designed
+
+| Area | Evidence in the project |
+|:--|:--|
+| **Web experience** | MVC controllers, Razor views, middleware, public catalog, and lesson previews. |
+| **Identity and roles** | Authentication, authorization, role-based dashboards, lockout, password policy, and seeded demo accounts. |
+| **Application behavior** | DTOs, validators, service interfaces, use-case services, recommendations, and progression workflows. |
+| **Persistence** | EF Core, SQLite, repositories, data seeding, and consistent state for enrollment and payment flows. |
+| **Interaction** | SignalR notifications, video-progress tracking, and learner-facing analytics. |
+| **Verification** | xUnit tests around service behavior and application boundaries. |
 
 ## Architecture
 
-```text
-EduFlow.Web
-  MVC controllers, Razor views, SignalR hub, middleware
+![EduFlow architecture](docs/eduflow-architecture.png)
 
-EduFlow.Application
-  DTOs, service interfaces, use-case services, validators
+The request path is intentionally simple: the web layer receives an interaction, application services coordinate the use case, domain rules remain isolated, and infrastructure handles persistence and identity concerns. Notifications and service tests sit beside the main path without turning controllers into business-rule containers.
 
-EduFlow.Domain
-  Course, lesson, user, enrollment, payment and progression models
+## Public evidence
 
-EduFlow.Infrastructure
-  EF Core DbContext, repositories, data seeding, email/log services
+| Artifact | What it explains |
+|:--|:--|
+| [`docs/eduflow-architecture.png`](docs/eduflow-architecture.png) | Compact five-layer view of the application. |
+| [`code-snippets/eduflow-service-pattern.cs`](code-snippets/eduflow-service-pattern.cs) | Small illustrative service pattern. |
+| [`SECURITY.md`](SECURITY.md) | Responsible handling and reporting guidance. |
 
-EduFlow.Tests
-  Unit and integration-style tests around service behavior
-```
+## What this proves
 
-## Public Snapshot
+This case study demonstrates layered backend design, explicit application boundaries, role-aware workflows, persistent state modeling, and testable service behavior. It also shows how to document a private academic implementation without publishing the entire application.
 
-| Path | Purpose |
-|---|---|
-| `screenshots/aspnet-identity-mindmap.png` | ASP.NET MVC + Identity study map |
-| `code-snippets/eduflow-service-pattern.cs` | Short illustrative service pattern |
+## Private implementation boundary
 
-## Screenshots / Diagrams
+The complete C# and Razor source, solution files, migrations, configuration, database, and build outputs are not published. The public snapshot is intentionally limited to architecture, documentation, selected illustrative snippets, and design decisions.
 
-| ASP.NET MVC + Identity Mind Map |
-|:--:|
-| ![ASP.NET Identity mind map](screenshots/aspnet-identity-mindmap.png) |
+## Lessons learned
 
-## What is private
+1. Business rules become easier to test when they live in application services rather than controllers.
+2. Identity is a system design concern: roles, lockout, password policy, seed data, and authorization must agree.
+3. Enrollment, progression, payment state, and notifications require consistent persistence rules.
+4. Tests at the service boundary provide faster feedback than browser-only validation.
 
-The complete `.cs`, `.cshtml`, `.slnx`, migration, configuration, database, and build output files are kept private. This avoids publishing the full academic source while still documenting the architecture and learning outcomes.
+## About
 
-## Lessons Learned
-
-1. Keep business rules out of controllers. The project became easier to test once workflows lived in application services.
-2. Identity is more than login pages. Roles, lockout, password policy, seeded accounts, and authorization filters need to be designed together.
-3. A useful LMS is stateful. Progression, enrollments, payment status, and notifications all need consistent persistence rules.
-4. Tests are cheaper at the service boundary. xUnit tests on service results caught mistakes faster than browser-only testing.
-
-## License
-
-Portfolio snapshot only - see [LICENSE](LICENSE). Full source code remains private.
-
-## About Me
-
-I am **Yassir Zahidi**, a Computer Engineering student focused on cybersecurity, backend engineering, and practical academic projects.
+I am **Yassir Zahidi**, a security engineering student focused on detection, backend engineering, databases, and practical system design.
 
 - Portfolio: <https://y-zahidi.github.io>
 - GitHub: <https://github.com/y-zahidi>
 
+## License
+
+Portfolio snapshot only. See [LICENSE](LICENSE). The full implementation remains private.

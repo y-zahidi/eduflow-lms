@@ -1,0 +1,12 @@
+%%{init: {"theme":"base", "themeVariables": {"background":"transparent", "primaryColor":"#102030", "primaryTextColor":"#f7fafc", "primaryBorderColor":"#5ce1e6", "lineColor":"#8fa7b5", "secondaryColor":"#151b2b", "tertiaryColor":"#17251f", "fontFamily":"Inter, Arial, sans-serif"}}}%%
+flowchart TB
+  W[Web / MVC] --> A[Application / Use Cases]
+  A --> D[Domain / Business Rules]
+  A --> I[Infrastructure / EF Core + Identity]
+  I --> T[Tests / Service Verification]
+  W -. SignalR .-> N[Notifications]
+  I -. SQLite + Seeded Demo Data .-> D
+  classDef layer fill:#102030,stroke:#5ce1e6,color:#f7fafc,stroke-width:2px;
+  classDef support fill:#151b2b,stroke:#b9a7ff,color:#f7fafc,stroke-width:2px;
+  class W,A,D,I layer;
+  class T,N support;
