@@ -1,11 +1,6 @@
-# EduFlow LMS Showcase
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/zellige/banner-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/zellige/banner-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/zellige/banner-dark.svg"><img src="assets/zellige/banner-light.svg" width="100%" alt="eduflow-lms. A learning platform with roles, notifications, and service tests. ASP.NET Core, EF Core, SQLite."></picture>
 
 > An ASP.NET Core learning platform case study covering layered application design, identity flows, persistence, notifications, dashboards, and service verification.
-
-![Portfolio snapshot](https://img.shields.io/badge/status-portfolio_snapshot-5cf2c1?labelColor=0a0e14)
-![Private implementation](https://img.shields.io/badge/source-private-5cf2c1?labelColor=0a0e14)
-![Application](https://img.shields.io/badge/application-ASP.NET_Core-5cf2c1?labelColor=0a0e14)
-![Persistence](https://img.shields.io/badge/persistence-SQLite_|_EF_Core-5cf2c1?labelColor=0a0e14)
 
 ## Case file
 
@@ -63,3 +58,7 @@ I am **Yassir Zahidi**, a security engineering student focused on detection, bac
 ## License
 
 Portfolio snapshot only. See [LICENSE](LICENSE). The full implementation remains private.
+
+---
+
+<sub>**More software and data:** [HTMLCamp](https://github.com/y-zahidi/HTMLCamp) · [Rabat Cultural Website](https://github.com/y-zahidi/Rabat-Cultural-Website) · [FacturationPro](https://github.com/y-zahidi/FacturationPro-Enterprise) · [Water Stress Morocco](https://github.com/y-zahidi/water-stress-morocco-analytics) · [Linux MOTD Dashboard](https://github.com/y-zahidi/linux-motd-dashboard-showcase) · [everything else](https://github.com/y-zahidi)</sub>
